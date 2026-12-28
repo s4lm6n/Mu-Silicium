@@ -16,7 +16,9 @@ jobs:
         with:
           submodules: recursive
       - name: Install dependencies
-        run: bash ./setup_env.sh -p apt
+        run: |
+          sudo apt-get update
+          bash ./setup_env.sh -p apt
       - name: Build UEFI
         run: python3 build_uefi.py -d beryllium -r RELEASE
       - name: Upload firmware
